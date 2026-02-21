@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovekesh Dubey | Creative Video Editor & DaVinci Resolve Specialist</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>"
+        type="image/svg+xml">
+    <!-- Bootstrap 5.3.2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Brevo honeypot */
+        .input--hidden {
+            position: absolute;
+            left: -9999px;
+        }
+
+        :root {
+            --accent: #8e2d2d;
+            /* Deep Burgundy */
+            --transition-speed: 0.3s;
+        }
+
+        [data-bs-theme="light"] {
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --bg-body: #ffffff;
+            --bg-alt: #fcfaf8;
+            --border-color: #eeeeee;
+            --hero-overlay: rgba(255, 255, 255, 0.75);
+        }
+
+        [data-bs-theme="dark"] {
+            --text-main: #e0e0e0;
+            --text-muted: #999999;
+            --bg-body: #0d0d0d;
+            --bg-alt: #161616;
+            --border-color: #2a2a2a;
+            --hero-overlay: rgba(0, 0, 0, 0.75);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            padding: 1.2rem 0;
+            background: var(--bg-body) !important;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: var(--text-main) !important;
+            font-weight: 900;
+        }
+
+        /* Theme Toggle */
+        #theme-toggle {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            background: var(--bg-alt);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 65vh;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--hero-overlay);
+            z-index: 2;
+            backdrop-filter: blur(1px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Project Cards */
+        .project-item {
+            margin-bottom: 80px;
+        }
+
+        .project-img-wrapper {
+            background: var(--bg-alt);
+            aspect-ratio: 16/9;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .project-img-wrapper:hover i {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+
+        .project-img-wrapper i {
+            transition: 0.3s;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .btn-action {
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
+        /* Reels Showcase */
+        .reel-thumb {
+            aspect-ratio: 9/16;
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .reel-thumb:hover {
+            border-color: var(--accent);
+        }
+
+        .reel-thumb i {
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        /* Sidebar Elements */
+        .sidebar-heading {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .contact-link {
+            display: block;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        .skill-list {
+            list-style: none;
+            padding: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .skill-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li::before {
+            content: "—";
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .testimonial-card {
+            font-style: italic;
+            border-left: 2px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            padding: 80px 0;
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        @media (max-width: 991px) {
+            .hero-section {
+                height: 50vh;
+            }
+
+            aside {
+                margin-top: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nav -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">LOVEKESH DUBEY</a>
+            <div class="d-flex align-items-center order-lg-3">
+                <div id="theme-toggle" title="Switch Theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon d-none"></i>
+                </div>
+                <button class="navbar-toggler ms-2 border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center me-lg-4">
+                    <li class="nav-item"><a class="nav-link text-uppercase small fw-bold mx-2"
+                            href="#work">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link text-uppercase small fw-bold mx-2" href="#reels">Short
+                            Form</a></li>
+                    <li class="nav-item"><a class="nav-link text-uppercase small fw-bold mx-2" href="#about">About</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-uppercase small fw-bold mx-2"
+                            href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-section">
+        <div id="heroCarousel" class="carousel slide carousel-fade hero-slider" data-bs-ride="carousel"
+            data-bs-interval="4000">
+            <div class="carousel-inner">
+                <div class="carousel-item active"><img src="assets/images/hero-1.jpg" alt="Studio">
+                </div>
+                <div class="carousel-item"><img src="assets/images/hero-2.jpg" alt="Editing">
+                </div>
+                <div class="carousel-item"><img src="assets/images/hero-3.jpg" alt="Cinematic">
+                </div>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <span class="hero-subtitle">Creative Video Editor || DaVinci Resolve Specialist</span>
+            <h1 class="hero-title">Lovekesh Dubey</h1>
+            <p class="text-muted text-uppercase small fw-bold ls-2">YouTube • Reels & Promo • Documentary</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        <div class="row">
+            <!-- Portfolio Feed -->
+            <div class="col-lg-8" id="work">
+                <h2 class="serif mb-5">Selected Projects</h2>
+
+                <article class="project-item">
+                    <div class="project-img-wrapper"><i class="fa-solid fa-play"></i></div>
+                    <span class="category-tag">YouTube Content & Pacing</span>
+                    <h3 class="serif mb-3">High-Retention Storytelling</h3>
+                    <p class="text-muted">Specialized in YouTube hooks and narrative flow to maximize viewer retention.
+                        Expert in creating dynamic edits that keep audiences engaged from start to finish.</p>
+                    <a href="#" class="btn-action">Watch Project</a>
+                </article>
+
+                <article class="project-item">
+                    <div class="project-img-wrapper"><i class="fa-solid fa-film"></i></div>
+                    <span class="category-tag">Documentary & Color Science</span>
+                    <h3 class="serif mb-3">The Visual Narrative</h3>
+                    <p class="text-muted">Deep dive into documentary filmmaking. This project highlights cinematic color
+                        grading and audio post-production perfected in DaVinci Resolve's professional suite.</p>
+                    <a href="#" class="btn-action">Watch Film</a>
+                </article>
+
+                <!-- Reels Section -->
+                <section id="reels" class="mt-5 pt-5 border-top">
+                    <h2 class="serif mb-4">Short Form Gallery</h2>
+                    <p class="text-muted mb-4 small">High-impact vertical content for Instagram & YouTube Shorts.</p>
+                    <div class="row g-3">
+                        <div class="col-6 col-md-4">
+                            <div class="reel-thumb"><i class="fa-solid fa-bolt"></i></div>
+                            <small class="d-block text-center fw-bold opacity-75">Lifestyle Reel</small>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="reel-thumb"><i class="fa-solid fa-bolt"></i></div>
+                            <small class="d-block text-center fw-bold opacity-75">Promo Hook</small>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="reel-thumb"><i class="fa-solid fa-bolt"></i></div>
+                            <small class="d-block text-center fw-bold opacity-75">Podcast Edit</small>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="col-lg-4 ps-lg-5">
+                <div class="mb-5" id="about">
+                    <h5 class="sidebar-heading">About Lovekesh</h5>
+                    <p class="small text-muted mb-4">I am a Creative Video Editor and dedicated <strong>DaVinci Resolve
+                            Specialist</strong>. I transform raw footage into compelling stories for YouTube,
+                        high-engagement Reels, and cinematic Documentaries.</p>
+
+                    <a href="tel:+918770717497" class="contact-link"><i class="fa-solid fa-phone me-2"></i> +91 877 071
+                        7497</a>
+
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="https://www.instagram.com/resolvedaily.in?igsh=MWYxeWprNG1oOHFrZw==" target="_blank"
+                            class="text-dark fs-5"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/lovekesh-dubey-7b125a2a9" target="_blank"
+                            class="text-dark fs-5"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="text-dark fs-5"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <h5 class="sidebar-heading">Workflow Expert</h5>
+                    <ul class="skill-list">
+                        <li>DaVinci Resolve Specialist</li>
+                        <li>High-Retention YouTube Edits</li>
+                        <li>Advanced Color Grading</li>
+                        <li>Narrative Documentary Editing</li>
+                        <li>Dynamic Promo & Reels</li>
+                    </ul>
+                </div>
+
+                <div class="mb-5">
+                    <h5 class="sidebar-heading">Client Feedback</h5>
+                    <div class="testimonial-card">
+                        <p class="mb-2">"Lovekesh has an incredible eye for detail. The color grading on our documentary
+                            was world-class."</p>
+                        <span class="fw-bold small">— Film Producer</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="mb-2">"The retention on our YouTube videos doubled after Lovekesh took over the
+                            editing."</p>
+                        <span class="fw-bold small">— Content Creator</span>
+                    </div>
+                </div>
+
+                <div class="mb-5" id="contact">
+                    <h5 class="sidebar-heading">Project Brief</h5>
+                    <!-- Brevo Form -->
+                    <form id="brevo-form" method="POST"
+                        action="https://7e005b03.sibforms.com/serve/MUIFAK-IRHBOu6xzsCU9WKjRw3_98Glj-mBsXg6JDY-fUKfDXjt2P8oS-uHJ6-l3lBF4PcWZTfN1GgyUPWP0Hh3Dfhqx0ECtD2UVMLsjLXCTZXvzHbXkU51lruIOddLpQQE6_ZNmTQVkSu-Cg8FaaJGsgZCgYXs4kMydOv4T7xGZ_A-g776v0W98oBkZ4G1rry2PYsuOqOFnzVAvXg==">
+                        <input type="text" class="form-control mb-3 rounded-0" name="FULLNAME" placeholder="Full Name"
+                            maxlength="200" required>
+                        <input type="email" class="form-control mb-3 rounded-0" name="EMAIL" placeholder="Email Address"
+                            required>
+                        <select class="form-control mb-3 rounded-0 shadow-none" name="PROJECTTYPE" required>
+                            <option value="" disabled selected hidden>Select project type</option>
+                            <option value="1">YouTube Project</option>
+                            <option value="2">Reels / Short Form</option>
+                            <option value="3">Promo Video</option>
+                            <option value="4">Documentary</option>
+                        </select>
+                        <textarea class="form-control mb-3 rounded-0" name="DISCRIPTION" rows="4"
+                            placeholder="Tell me about your project..." maxlength="500" required></textarea>
+                        <button type="submit" class="btn btn-action w-100 rounded-0">Send Inquiry</button>
+                        <!-- Honeypot anti-spam -->
+                        <input type="text" name="email_address_check" value="" class="input--hidden">
+                        <input type="hidden" name="locale" value="en">
+                        <input type="hidden" name="html_type" value="simple">
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <h4 class="serif mb-3">LOVEKESH DUBEY</h4>
+            <div class="mb-4">
+                <a href="tel:+918770717497" class="text-decoration-none text-muted small"><i
+                        class="fa-solid fa-phone me-1"></i> +91 877 071 7497</a>
+            </div>
+            <p class="text-muted small mb-0">&copy; 2024 Lovekesh Dubey. DaVinci Resolve Specialist.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.querySelector('.sun-icon');
+        const moonIcon = document.querySelector('.moon-icon');
+        const html = document.documentElement;
+
+        // Initialize theme from local storage
+        const savedTheme = localStorage.getItem('lovkesh-theme') || 'light';
+        html.setAttribute('data-bs-theme', savedTheme);
+        updateIcons(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('lovkesh-theme', newTheme);
+            updateIcons(newTheme);
+        });
+
+        function updateIcons(theme) {
+            if (theme === 'dark') {
+                sunIcon.classList.remove('d-none');
+                moonIcon.classList.add('d-none');
+            } else {
+                sunIcon.classList.add('d-none');
+                moonIcon.classList.remove('d-none');
+            }
+        }
+    </script>
+</body>
+
+</html>

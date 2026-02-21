@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Lovekesh Dubey</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>"
+        type="image/svg+xml">
+    <!-- Bootstrap 5.3.2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --accent: #8e2d2d;
+            --transition-speed: 0.3s;
+        }
+
+        [data-bs-theme="light"] {
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --bg-body: #ffffff;
+            --bg-alt: #fcfaf8;
+            --border-color: #eeeeee;
+        }
+
+        [data-bs-theme="dark"] {
+            --text-main: #e0e0e0;
+            --text-muted: #999999;
+            --bg-body: #0d0d0d;
+            --bg-alt: #161616;
+            --border-color: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 1.2rem 0;
+            background: var(--bg-body) !important;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar-brand {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: var(--text-main) !important;
+            font-weight: 900;
+        }
+
+        /* Thank You Section */
+        .thankyou-section {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .thankyou-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: scaleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .thankyou-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .thankyou-title {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            animation: fadeUp 0.8s ease 0.2s both;
+        }
+
+        .thankyou-text {
+            max-width: 500px;
+            margin: 0 auto 35px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            animation: fadeUp 0.8s ease 0.4s both;
+        }
+
+        .btn-back {
+            background: var(--accent);
+            color: white;
+            padding: 14px 40px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: inline-block;
+            transition: 0.3s;
+            animation: fadeUp 0.8s ease 0.6s both;
+        }
+
+        .btn-back:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
+        .social-links {
+            margin-top: 40px;
+            animation: fadeUp 0.8s ease 0.8s both;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Theme Toggle */
+        #theme-toggle {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            background: var(--bg-alt);
+            transition: 0.3s;
+        }
+
+        footer {
+            padding: 80px 0;
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nav -->
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">LOVEKESH DUBEY</a>
+            <div class="d-flex align-items-center">
+                <div id="theme-toggle" title="Switch Theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon d-none"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Thank You Content -->
+    <section class="thankyou-section">
+        <div class="container">
+            <div class="thankyou-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h1 class="thankyou-title serif">Thank You!</h1>
+            <p class="thankyou-text">
+                Your project brief has been received successfully. I'll review your details and get back to you within
+                24 hours.
+            </p>
+            <a href="index.html" class="btn-back">Back to Portfolio</a>
+            <div class="social-links">
+                <a href="https://www.instagram.com/resolvedaily.in?igsh=MWYxeWprNG1oOHFrZw==" target="_blank"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/lovekesh-dubey-7b125a2a9" target="_blank"><i
+                        class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h4 class="serif mb-3">LOVEKESH DUBEY</h4>
+            <div class="mb-4">
+                <a href="tel:+918770717497" class="text-decoration-none text-muted small"><i
+                        class="fa-solid fa-phone me-1"></i> +91 877 071 7497</a>
+            </div>
+            <p class="text-muted small mb-0">&copy; 2024 Lovekesh Dubey. DaVinci Resolve Specialist.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.querySelector('.sun-icon');
+        const moonIcon = document.querySelector('.moon-icon');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('lovkesh-theme') || 'light';
+        html.setAttribute('data-bs-theme', savedTheme);
+        updateIcons(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('lovkesh-theme', newTheme);
+            updateIcons(newTheme);
+        });
+
+        function updateIcons(theme) {
+            if (theme === 'dark') {
+                sunIcon.classList.remove('d-none');
+                moonIcon.classList.add('d-none');
+            } else {
+                sunIcon.classList.add('d-none');
+                moonIcon.classList.remove('d-none');
+            }
+        }
+    </script>
+</body>
+
+</html>

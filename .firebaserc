@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "business-tours-travels-web"
+  },
+  "targets": {
+    "business-tours-travels-web": {
+      "hosting": {
+        "lovekeshdubey": [
+          "lovekeshdubey"
+        ]
+      }
+    }
+  }
+}
